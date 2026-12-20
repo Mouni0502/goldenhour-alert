@@ -1,6 +1,6 @@
 [
-  {"name": "SAMPLE Trauma Centre A (replace with real data)", "lat": 20.3010, "lon": 85.8200, "trauma_level": 1, "phone": ""},
-  {"name": "SAMPLE District Hospital B (replace with real data)", "lat": 20.2500, "lon": 85.8700, "trauma_level": 2, "phone": ""},
-  {"name": "SAMPLE Community Health Centre C (replace with real data)", "lat": 20.3200, "lon": 85.7900, "trauma_level": 3, "phone": ""},
-  {"name": "SAMPLE Clinic D (replace with real data)", "lat": 20.2900, "lon": 85.8300, "trauma_level": 0, "phone": ""}
+  {"name": "SAMPLE Trauma Centre A (replace with real data)", "lat": 17.0950, "lon": 82.0650, "trauma_level": 1, "phone": ""},
+  {"name": "SAMPLE District Hospital B (replace with real data)", "lat": 17.0600, "lon": 82.1000, "trauma_level": 2, "phone": ""},
+  {"name": "SAMPLE Community Health Centre C (replace with real data)", "lat": 17.1200, "lon": 82.0400, "trauma_level": 3, "phone": ""},
+  {"name": "SAMPLE Clinic D (replace with real data)", "lat": 17.0870, "lon": 82.0710, "trauma_level": 0, "phone": ""}
 ]
