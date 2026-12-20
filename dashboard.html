@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoldenHour Responder Dashboard</title>
+<style>
+  body { margin:0; font:15px/1.4 system-ui, sans-serif; color:#1b1f24; background:#f6f8fa; }
+  main { max-width:900px; margin:0 auto; padding:16px; }
+  h1 { font-size:22px; margin:0 0 12px; }
+  .alert { background:#fff; border:1px solid #d8dde3; border-left:6px solid #888; border-radius:10px; padding:12px; margin-bottom:10px; }
+  .alert.High { border-left-color:#c62828; } .alert.Medium { border-left-color:#ef6c00; } .alert.Low { border-left-color:#2e7d32; }
+  .meta { color:#5b6570; font-size:13px; }
+  code { display:block; background:#eef2f6; padding:8px; border-radius:6px; margin-top:8px; white-space:pre-wrap; word-break:break-word; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Responder dashboard</h1>
+  <p class="meta">Refreshes every 3 seconds. Alerts are held in memory only.</p>
+  <div id="list"><p>No alerts yet.</p></div>
+</main>
+<script>
+const list = document.getElementById("list");
+function add(parent, tag, text, cls) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  el.textContent = text;
+  parent.appendChild(el);
+  return el;
+}
+async function refresh() {
+  try {
+    const res = await fetch("/api/alerts");
+    const alerts = await res.json();
+    list.textContent = "";
+    if (!alerts.length) { add(list, "p", "No alerts yet."); return; }
+    alerts.forEach((a) => {
+      const box = add(list, "div", "", "alert " + a.severity);
+      add(box, "strong", a.severity + " severity - " + a.time);
+      const tags = [a.simulated ? "simulated" : "sensor", a.demo_location ? "demo location" : "GPS"].join(", ");
+      add(box, "div", tags + " | peak " + (a.peak ?? "?") + " m/s2 | speed " + (a.speed_kmh ?? "?") + " km/h", "meta");
+      const link = add(box, "a", "Open location in map");
+      link.href = "https://maps.google.com/?q=" + a.lat + "," + a.lon;
+      link.target = "_blank"; link.rel = "noopener";
+      const ol = add(box, "ol", "");
+      a.hospitals.forEach((h) => add(ol, "li", h.name + " - " + h.distance_km + " km (trauma level " + h.trauma_level + ")"));
+      add(box, "code", a.sms_text);
+    });
+  } catch (e) { /* keep last view */ }
+}
+refresh();
+setInterval(refresh, 3000);
+</script>
+</body>
+</html>

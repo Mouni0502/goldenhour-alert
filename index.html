@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoldenHour Alert</title>
+<style>
+  :root { --ink:#1b1f24; --quiet:#5b6570; --line:#d8dde3; --accent:#0b6bcb; --bad:#c62828; --ok:#2e7d32; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.45 system-ui, sans-serif; color:var(--ink); background:#f6f8fa; }
+  main { max-width:520px; margin:0 auto; padding:16px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  p.sub { margin:0 0 16px; color:var(--quiet); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  button { font:inherit; padding:12px 14px; border-radius:10px; border:1px solid var(--accent);
+           background:var(--accent); color:#fff; flex:1; cursor:pointer; }
+  button.alt { background:#fff; color:var(--accent); }
+  button:disabled { opacity:.5; }
+  label { display:block; font-size:14px; color:var(--quiet); margin:10px 0 4px; }
+  input[type=tel], select { width:100%; font:inherit; padding:10px; border:1px solid var(--line); border-radius:8px; }
+  input[type=range] { width:100%; }
+  .big { font-size:28px; font-weight:600; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:99px; background:#eef2f6; font-size:14px; }
+  #overlay { position:fixed; inset:0; background:rgba(198,40,40,.96); color:#fff; display:none;
+             flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; z-index:10; }
+  #overlay.show { display:flex; }
+  #count { font-size:120px; font-weight:700; line-height:1; }
+  #overlay button { background:#fff; color:var(--bad); border-color:#fff; font-size:22px; padding:18px 28px; flex:none; margin-top:24px; }
+  ol { padding-left:20px; margin:8px 0 0; }
+  small { color:var(--quiet); }
+  .err { color:var(--bad); }
+  a.btnlink { display:block; text-align:center; padding:12px; border-radius:10px; background:var(--bad); color:#fff; text-decoration:none; margin-top:8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GoldenHour Alert</h1>
+  <p class="sub">Crash detection with an offline SMS fallback. Prototype.</p>
+
+  <div class="card">
+    <div class="row">
+      <button id="start">Start monitoring</button>
+      <button id="sim" class="alt">Simulate crash</button>
+    </div>
+    <p>Status: <span class="pill" id="status">Idle</span></p>
+    <p>Motion: <span id="mag">-</span> m/s&sup2; &middot; Speed: <span id="spd">-</span> km/h &middot; GPS: <span id="gps">no fix</span></p>
+    <small id="sensorNote"></small>
+  </div>
+
+  <div class="card">
+    <label for="contact">Emergency contact number (for the SMS fallback)</label>
+    <input id="contact" type="tel" placeholder="e.g. +91 98xxxxxxx">
+    <label for="thr">Impact threshold: <span id="thrVal">30</span> m/s&sup2; (higher = fewer false alarms)</label>
+    <input id="thr" type="range" min="20" max="60" value="30">
+  </div>
+
+  <div class="card" id="resultCard" hidden>
+    <div class="big" id="resTitle"></div>
+    <p id="resBody"></p>
+    <ol id="hospList"></ol>
+    <a id="smsLink" class="btnlink" href="#" hidden>Send SMS to contact</a>
+  </div>
+
+  <div class="card" id="guideCard" hidden>
+    <strong>First-aid voice guide for bystanders</strong>
+    <label for="lang">Language</label>
+    <select id="lang">
+      <option value="en">English</option>
+      <option value="hi">Hindi</option>
+      <option value="or">Odia (draft, needs native review)</option>
+    </select>
+    <div class="row" style="margin-top:10px">
+      <button id="speak">Play voice guide</button>
+      <button id="stopSpeak" class="alt">Stop</button>
+    </div>
+    <ol id="guideSteps"></ol>
+  </div>
+
+  <p><small>Keep this page open and the screen on while riding. Responders: <a href="/dashboard">dashboard</a>.</small></p>
+</main>
+
+<div id="overlay" role="alertdialog" aria-live="assertive">
+  <div>Possible crash detected</div>
+  <div id="count">10</div>
+  <div>Alert will be sent when this reaches 0</div>
+  <button id="cancel">I'm OK - cancel</button>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
