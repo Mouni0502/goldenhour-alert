@@ -48,11 +48,11 @@ python -m unittest discover -s tests
 
 | Test | Trials | Result |
 | --- | --- | --- |
-| Soft drop then stillness is detected | | |
-| Bumps, walking, phone dropped and picked up (false alarms) | | |
-| Cancel button stops the alert | | |
-| Server path delivers alert to the dashboard | | |
-| SMS fallback with Wi-Fi/data off | | |
+| Soft drop then stillness is detected | 6 | Detected 3 of 6 |
+| Bumps, walking, phone dropped and picked up (false alarms) | 5 | 1 false alarm when phone dropped and picked up |
+| Cancel button stops the alert | 4 | Worked 4 of 4 |
+| Server path delivers alert to the dashboard | 3 | appeared 3 of 3 |
+| SMS fallback with Wi-Fi/data off | 3 | Messages app opened 3 of 3 and location error 1 of 3 |
 
 Report failures honestly, including low-impact falls, night, rain and rough road.
 
